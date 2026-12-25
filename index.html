@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>輔導處常見 Q&A 與資源懶人包｜親師傳送門</title>
+    <title>苓洲國小輔導處｜常見 Q&A 與資源懶人包</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>">
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -41,88 +41,59 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
 
-    <!-- 頂部導覽與主視覺 -->
-    <header class="bg-gradient-to-br from-amber-50 via-orange-50 to-teal-50 border-b border-amber-100/80 pt-8 pb-6 px-4 sm:px-6 lg:px-8">
+    <!-- 頂部導覽與主視覺（簡潔大器版） -->
+    <header class="bg-white border-b border-slate-200/70 pt-8 pb-6 px-4 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm border border-amber-200/60 text-amber-800 text-sm font-medium">
+                <div class="inline-flex items-center gap-1.5 text-teal-700 text-xs sm:text-sm font-bold tracking-wide">
                     <i data-lucide="heart-handshake" class="w-4 h-4 text-amber-500"></i>
-                    <span>苓洲國小輔導處・親師共好傳送門</span>
+                    <span>苓洲國小輔導處・親師生共好傳送門</span>
                 </div>
-                <!-- 暫時隱藏「快速 AI 諮詢」按鈕（避免前端暴露 API Key 導致無法連線）
-                <button onclick="openAskModal()" class="inline-flex items-center gap-1.5 bg-teal-600 hover:bg-teal-700 active:scale-95 transition text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-sm cursor-pointer">
-                    <i data-lucide="message-circle-question" class="w-4 h-4"></i>
-                    <span>✨ 快速 AI 諮詢</span>
-                </button>
-                -->
             </div>
-            <!-- 搜尋框 -->
-            <div class="relative max-w-xl">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                <input id="searchInput" type="text" placeholder="搜尋關鍵字（例如：轉介單、拒學、ADHD、情緒爆炸、霸凌...）" class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-white border border-amber-200/80 shadow-sm text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500">
-                <button id="clearSearch" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-2.5">
+                常見 Q&A 與資源懶人包
+            </h1>
+            <p class="text-slate-500 text-sm sm:text-base leading-relaxed">
+                整理家長、老師與孩子最常遇到的狀況處理原則與校內外支援資源，點擊問題即可展開觀看。
+            </p>
         </div>
     </header>
 
-    <!-- 篩選標籤列 -->
-    <nav class="sticky top-0 z-20 bg-[#FBF9F5]/95 backdrop-blur-md border-b border-slate-200/60 py-3 px-4 sm:px-6 lg:px-8">
+    <!-- 篩選標籤列（Sticky，移除對象切換按鈕，更簡潔俐落） -->
+    <nav class="sticky top-0 z-20 bg-[#FBF9F5]/95 backdrop-blur-md border-b border-slate-200/70 py-3.5 px-4 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto flex flex-col gap-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5 bg-slate-200/70 p-1 rounded-xl w-fit" id="roleFilter">
-                    <button data-role="all" class="role-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-slate-800 shadow-sm whitespace-nowrap">
-                        全部問題
-                    </button>
-                    <button data-role="teacher" class="role-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 hover:text-slate-800 whitespace-nowrap">
-                        👩‍🏫 給導師看
-                    </button>
-                    <button data-role="parent" class="role-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 hover:text-slate-800 whitespace-nowrap">
-                        👨‍👩‍👧 給家長看
-                    </button>
-                </div>
-                <span class="text-xs text-slate-500 font-medium hidden sm:inline" id="resultCountTop"></span>
+            <!-- 第一列：搜尋列 -->
+            <div class="relative w-full">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="搜尋關鍵字（例如：情緒爆炸、ADHD、自傷、交朋友...）"
+                    class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-slate-200/90 shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 text-sm transition"
+                >
+                <button id="clearSearch" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
             </div>
 
+            <!-- 第二列：議題分類（簡潔膠囊標籤，自動換行） -->
             <div class="flex flex-wrap items-center gap-1.5" id="categoryFilter">
-                <button data-cat="all" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-teal-600 text-white transition cursor-pointer">所有議題</button>
-                <button data-cat="emotion" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-teal-400 transition cursor-pointer">情緒與壓力</button>
-                <button data-cat="safety" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-rose-400 transition cursor-pointer">自傷與兒保</button>
-                <button data-cat="special" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-400 transition cursor-pointer">特教與學習</button>
-                <button data-cat="behavior" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-amber-400 transition cursor-pointer">拒學/偏差/網路</button>
-                <button data-cat="relation" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-sky-400 transition cursor-pointer">人際/霸凌/性平</button>
-                <button data-cat="family" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-emerald-400 transition cursor-pointer">家庭與親師</button>
-                <button data-cat="referral" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-violet-400 transition cursor-pointer">轉介流程</button>
+                <button data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white !text-white shadow-sm transition cursor-pointer">所有議題</button>
+                <button data-cat="emotion" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-teal-400 hover:text-teal-700 transition cursor-pointer">情緒與壓力</button>
+                <button data-cat="safety" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-rose-400 hover:text-rose-700 transition cursor-pointer">自傷與兒保</button>
+                <button data-cat="special" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-indigo-400 hover:text-indigo-700 transition cursor-pointer">特教與學習</button>
+                <button data-cat="behavior" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-amber-400 hover:text-amber-700 transition cursor-pointer">拒學/偏差/網路</button>
+                <button data-cat="relation" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-sky-400 hover:text-sky-700 transition cursor-pointer">人際/霸凌/性平</button>
+                <button data-cat="family" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-emerald-400 hover:text-emerald-700 transition cursor-pointer">家庭與親師</button>
+                <button data-cat="referral" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-violet-400 hover:text-violet-700 transition cursor-pointer">轉介流程</button>
             </div>
         </div>
     </nav>
 
     <!-- 主要內容區 -->
     <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <!-- 緊急狀況快速提示卡片 -->
-        <div class="mb-6 bg-rose-50 border border-rose-200/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3">
-                <div class="p-2 bg-rose-100 rounded-xl text-rose-600 shrink-0 mt-0.5 sm:mt-0">
-                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <h2 class="text-sm font-bold text-rose-900">遇到立即性人身安全、自傷或疑似兒少保護事件？</h2>
-                    <p class="text-xs text-rose-700 mt-0.5 leading-relaxed">
-                        請優先確保孩子安全，並於 <strong>24 小時內</strong> 聯繫輔導處／學務處啟動校安通報與社政關懷e起來通報。
-                    </p>
-                </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <a href="tel:113" class="inline-flex items-center gap-1 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
-                    <i data-lucide="phone" class="w-3.5 h-3.5"></i> 113 保護專線
-                </a>
-                <a href="tel:1925" class="inline-flex items-center gap-1 bg-white hover:bg-rose-100 text-rose-700 border border-rose-300 text-xs font-bold px-3 py-2 rounded-xl transition">
-                    <i data-lucide="phone" class="w-3.5 h-3.5"></i> 1925 安心專線
-                </a>
-            </div>
-        </div>
-
+        
         <!-- 結果統計與展開/收合控制 -->
         <div class="flex items-center justify-between mb-3 px-1">
             <p class="text-xs text-slate-500 font-medium" id="resultCount">顯示全部問答</p>
@@ -133,7 +104,9 @@
         </div>
 
         <!-- Q&A Accordion 列表容器 -->
-        <div id="faqList" class="space-y-3"></div>
+        <div id="faqList" class="space-y-3">
+            <!-- 將由 JavaScript 動態渲染 -->
+        </div>
 
         <!-- 查無結果提示 -->
         <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200/80 border-dashed">
@@ -141,7 +114,7 @@
                 <i data-lucide="search-x" class="w-6 h-6"></i>
             </div>
             <p class="text-slate-600 font-medium">找不到符合條件的問答</p>
-            <p class="text-xs text-slate-400 mt-1">試試看更換關鍵字，或點選下方管理員入口新增 Q&A 卡片。</p>
+            <p class="text-xs text-slate-400 mt-1">試試看更換其他關鍵字或點選上方不同分類瀏覽！</p>
         </div>
 
         <!-- 外部資源懶人包區塊 -->
@@ -150,6 +123,30 @@
                 <i data-lucide="compass" class="w-5 h-5 text-teal-600"></i>
                 <h2 class="text-lg font-bold text-slate-800">常用校外支援與求助專線</h2>
             </div>
+
+            <!-- 緊急狀況快速提示卡片（移至此處，不干擾上方文章閱讀） -->
+            <div class="mb-4 bg-rose-50 border border-rose-200/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3">
+                    <div class="p-2 bg-rose-100 rounded-xl text-rose-600 shrink-0 mt-0.5 sm:mt-0">
+                        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-rose-900">遇到立即性人身安全、自傷或疑似兒少保護事件？</h3>
+                        <p class="text-xs text-rose-700 mt-0.5 leading-relaxed">
+                            請優先確保孩子安全，並於 <strong>24 小時內</strong> 聯繫輔導處／學務處啟動校安通報與社政關懷e起來通報。
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="tel:113" class="inline-flex items-center gap-1 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
+                        <i data-lucide="phone" class="w-3.5 h-3.5"></i> 113 保護專線
+                    </a>
+                    <a href="tel:1925" class="inline-flex items-center gap-1 bg-white hover:bg-rose-100 text-rose-700 border border-rose-300 text-xs font-bold px-3 py-2 rounded-xl transition">
+                        <i data-lucide="phone" class="w-3.5 h-3.5"></i> 1925 安心專線
+                    </a>
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:border-teal-300 transition">
                     <div class="text-teal-700 font-bold text-sm flex items-center justify-between">
@@ -197,57 +194,69 @@
         </section>
     </main>
 
-    <!-- 頁尾 -->
+    <!-- 頁尾（版權與管理員操作同一列） -->
     <footer class="bg-slate-800 text-slate-300 py-8 px-4 mt-12">
-        <div class="max-w-4xl mx-auto text-center space-y-2">
-            <p class="text-sm font-bold text-white">苓洲國小輔導處・永遠是您與孩子的後盾</p>
-            <p class="text-xs text-slate-400">
-                本頁面資訊係依台灣國小輔導三級預防與相關法規整理，僅供親師衛教參考。若有個別化需求，歡迎直接聯繫校內輔導處或專任輔導教師。
-            </p>
-            <div class="pt-4 mt-4 border-t border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
-                <span>© 2026 輔導處親師資源傳送門</span>
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center space-y-2 pb-5 border-b border-slate-700/80">
+                <p class="text-sm font-bold text-white">苓洲國小輔導處・永遠是您與孩子的後盾</p>
+                <p class="text-xs text-slate-400">
+                    本頁面資訊係依台灣國小輔導三級預防與相關法規整理，僅供親師生衛教參考。若有個別化需求，歡迎直接聯繫校內輔導處或專任輔導教師。
+                </p>
+            </div>
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+                <p>© 2026 苓洲國小輔導處資源傳送門</p>
                 <div class="flex items-center gap-3">
-                    <button onclick="openAdminGate('add')" class="hover:text-slate-300 transition flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="lock" class="w-3 h-3"></i> 新增 Q&A 卡片
+                    <button onclick="openPwdModal()" class="inline-flex items-center gap-1 text-slate-500 hover:text-slate-300 transition cursor-pointer">
+                        <i data-lucide="lock" class="w-3 h-3"></i>
+                        <span>新增 Q&A 卡片</span>
                     </button>
-                    <span>・</span>
-                    <button onclick="openAdminGate('export')" class="hover:text-slate-300 transition flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="download" class="w-3 h-3"></i> 匯出資料
+                    <span class="text-slate-600">·</span>
+                    <button onclick="exportDataJSON()" class="inline-flex items-center gap-1 text-slate-500 hover:text-slate-300 transition cursor-pointer">
+                        <i data-lucide="download" class="w-3 h-3"></i>
+                        <span>匯出資料</span>
                     </button>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- 管理員密碼驗證彈窗 -->
+    <!-- 管理員密碼驗證彈窗（不提示任何密碼字樣） -->
     <div id="pwdModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 p-5 space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-800 flex items-center gap-1.5">
-                    <i data-lucide="shield-check" class="w-5 h-5 text-teal-600"></i> 管理員驗證
-                </h3>
-                <button onclick="closePwdModal()" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="p-2 bg-slate-100 rounded-xl text-slate-600">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-800">管理員驗證</h3>
+                </div>
+                <button onclick="closePwdModal()" class="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
             </div>
-            <p class="text-xs text-slate-500">此功能僅限輔導處編輯者使用，請輸入管理密碼（預設密碼：<code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700 font-mono">counseling</code>）。</p>
-            <input type="password" id="adminPwdInput" placeholder="請輸入密碼" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40" onkeydown="if(event.key==='Enter') verifyAdminPwd()">
-            <div class="flex justify-end gap-2">
-                <button onclick="closePwdModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">取消</button>
-                <button onclick="verifyAdminPwd()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white cursor-pointer">確認</button>
+            <div class="p-5 space-y-3">
+                <label class="block text-xs font-bold text-slate-700">請輸入管理密碼</label>
+                <input type="password" id="adminPwdInput" onkeydown="if(event.key==='Enter') verifyAdminPwd()" placeholder="輸入密碼" class="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 text-sm">
+                <p id="pwdError" class="hidden text-xs text-rose-600 font-medium">密碼不正確，請重新輸入。</p>
+            </div>
+            <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2">
+                <button onclick="closePwdModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-200 transition cursor-pointer">取消</button>
+                <button onclick="verifyAdminPwd()" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition cursor-pointer">確認登入</button>
             </div>
         </div>
     </div>
 
-    <!-- 後台：管理員「新增 Q&A 卡片」彈窗 -->
+    <!-- 手動新增 Q&A 卡片彈窗（移除 Gemini AI 功能） -->
     <div id="editorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 flex flex-col">
             <div class="p-5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur z-10 rounded-t-3xl">
                 <div class="flex items-center gap-2">
                     <div class="p-2 bg-teal-50 rounded-xl text-teal-600">
-                        <i data-lucide="file-plus" class="w-5 h-5"></i>
+                        <i data-lucide="file-plus-2" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="text-base font-bold text-slate-800">管理員新增 Q&A 卡片</h3>
-                        <p class="text-xs text-slate-500">手動填寫內容後，將自動同步至雲端資料庫</p>
+                        <h3 class="text-base font-bold text-slate-800">手動新增 Q&A 卡片</h3>
+                        <p class="text-xs text-slate-500">填寫完成後將自動加入對應分類列表並同步至雲端</p>
                     </div>
                 </div>
                 <button onclick="closeEditorModal()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition cursor-pointer">
@@ -256,9 +265,14 @@
             </div>
 
             <div class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">1. 問題標題 *</label>
+                    <textarea id="newQuestion" rows="2" placeholder="例如：好想發脾氣的時候，我可以怎麼讓自己冷靜下來？" class="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 text-sm"></textarea>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">所屬議題分類</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">2. 所屬議題分類</label>
                         <select id="newCategory" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/40">
                             <option value="emotion">情緒與壓力</option>
                             <option value="safety">自傷與兒保</option>
@@ -270,34 +284,35 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1.5">適用對象</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">3. 適用對象小標</label>
                         <div class="flex items-center gap-4 h-[42px] px-2">
                             <label class="inline-flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="roleTeacher" checked class="rounded text-teal-600 focus:ring-teal-500"> 導師
+                                <input type="checkbox" id="roleParent" checked class="rounded text-teal-600 focus:ring-teal-500"> 家長
                             </label>
                             <label class="inline-flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="roleParent" checked class="rounded text-teal-600 focus:ring-teal-500"> 家長
+                                <input type="checkbox" id="roleTeacher" class="rounded text-teal-600 focus:ring-teal-500"> 導師
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="roleStudent" class="rounded text-sky-600 focus:ring-sky-500"> 孩子
                             </label>
                         </div>
                     </div>
                 </div>
 
+                <hr class="border-slate-100">
+
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">卡片問題標題 *</label>
-                        <input id="newTitle" type="text" placeholder="例如：孩子上課經常離座或跑出教室，該如何協助？" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-500/40">
-                    </div>
-                    <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">一句話重點摘要 *</label>
-                        <input id="newSummary" type="text" placeholder="例如：先確保安全與觀察誘因，再透過環境調整與正向增強建立常規。" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40">
+                        <input id="newSummary" type="text" placeholder="請輸入簡短的核心重點或口訣" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">詳細解答內容 *</label>
-                        <textarea id="newAnswer" rows="5" placeholder="輸入條列式建議與處理步驟..." class="w-full p-3 rounded-xl border border-slate-300 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-teal-500/40"></textarea>
+                        <textarea id="newAnswer" rows="5" placeholder="請輸入具體的建議與處理步驟（可直接換行分段）" class="w-full p-3 rounded-xl border border-slate-300 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-teal-500/40"></textarea>
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">相關標籤（用逗號分隔）</label>
-                        <input id="newTags" type="text" placeholder="例如：教室常規, 離座, 輔導處" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40">
+                        <input id="newTags" type="text" placeholder="例如：情緒調節, 冷靜方法, 輔導處" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40">
                     </div>
                 </div>
             </div>
@@ -318,50 +333,11 @@
     </div>
 
     <script>
-                // 完整擴充 Q&A 資料（共 29 篇，每個分類至少 4~5 篇，且特教中「自閉症」與「情障」完全分開討論）
+        // 整理後適合家長、親師與孩子共同瀏覽的 Q&A 資料（共 23 篇）
         const faqData = [
             // ========================
-            // 1. 轉介流程 (4篇)
+            // 1. 轉介流程 (保留 1 篇)
             // ========================
-            {
-                id: 101, role: ['teacher'], category: 'referral',
-                tags: ['轉介單', '一級輔導', '二級輔導'],
-                question: '什麼情況下需要填寫「輔導轉介單」？可以先找輔導老師聊聊嗎？',
-                summary: '一級（導師）已嘗試介入約 2 週仍無明顯改善，或評估需個別諮商時即可轉介。',
-                answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                    <p><strong>1. 隨時都可以先「非正式諮詢」：</strong> 不確定要不要填單時，非常歡迎直接來輔導處聊聊，一起討論班級策略！</p>
-                    <p><strong>2. 建議填寫轉介單的時機：</strong></p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>導師已進行班級經營調整、親師聯繫 <strong>2～4 週</strong>，學生困擾仍持續。</li>
-                        <li>出現影響學習與人際的<strong>情緒困擾、拒學傾向、偏差行為或疑似創傷反應</strong>。</li>
-                        <li>若涉及<strong>自傷、兒少保護、性平、霸凌</strong>，請<strong>立即通報並同步轉介</strong>。</li>
-                    </ul>
-                </div>`
-            },
-            {
-                id: 102, role: ['teacher'], category: 'referral',
-                tags: ['轉介流程', '家長同意書', '溝通'],
-                question: '要轉介學生到輔導處前，要怎麼跟家長開口才不會讓家長排斥？',
-                summary: '強調輔導處是「免費且溫暖的加分資源」，避免使用標籤化或指責的詞彙。',
-                answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                    <p>家長有時會擔心「是不是我孩子有病才要去輔導處」。建議可以這樣說：</p>
-                    <div class="bg-amber-50 p-3 rounded-xl border border-amber-200/60 text-amber-900 text-xs leading-relaxed">
-                        「媽媽您好，最近觀察到孩子在（人際／情緒）上有一點辛苦，我們學校輔導處有免費的專任輔導老師，平常會用遊戲或聊天的方式陪伴孩子增加自信與因應策略。我想幫孩子申請這個小幫手資源，不知道您覺得如何？」
-                    </div>
-                </div>`
-            },
-            {
-                id: 103, role: ['teacher'], category: 'referral',
-                tags: ['三級輔導', '心理師', '社工師', '輔諮中心'],
-                question: '填寫轉介單後，輔導處會做什麼？什麼時候會轉介校外「輔諮中心」？',
-                summary: '輔導處評估後會安排專輔教師接案；若涉及複雜系統或高度風險則轉介三級心理師／社工師。',
-                answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                    <ul class="list-disc pl-5 space-y-1.5">
-                        <li><strong>二級輔導（校內專輔老師）：</strong> 進行每週 1 次個別晤談、沙遊/藝術治療或小團體，並定期與導師聯繫策略。</li>
-                        <li><strong>三級輔導（輔諮中心心理師／社工師）：</strong> 若學生經校內介入半年以上仍處高度危機、或家庭系統需要社工密集入戶協助，輔導處會協助申請縣市學生輔導諮商中心資源。</li>
-                    </ul>
-                </div>`
-            },
             {
                 id: 104, role: ['parent', 'teacher'], category: 'referral',
                 tags: ['保密原則', '隱私', '倫理'],
@@ -377,63 +353,66 @@
             },
 
             // ========================
-            // 2. 情緒與壓力 (4篇)
+            // 2. 情緒與壓力 (4 篇)
             // ========================
             {
                 id: 201, role: ['parent', 'teacher'], category: 'emotion',
-                tags: ['情緒困擾', '情緒爆炸', '生氣', '尖叫'],
-                question: '孩子「情緒爆炸」（大哭、尖叫、摔東西）當下該怎麼辦？',
-                summary: '口訣：「先安全、再冷靜、後處理」。情緒在浪頭上時，講道理完全沒有用。',
+                tags: ['情緒爆炸', '生氣', '尖叫', '冷靜角'],
+                question: '孩子在家或學校突然「情緒爆炸」、大哭大叫甚至丟東西，當下該怎麼辦？',
+                summary: '先處理心情，再處理事情！確保安全後降低語言刺激，等孩子冷靜再討論。',
                 answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                    <ol class="list-decimal pl-5 space-y-1.5">
-                        <li><strong>確保安全：</strong> 移除危險物，若在教室，可請其他同學暫時避開或呼叫支援。</li>
-                        <li><strong>降低刺激：</strong> 減少說話字數，語氣平穩低沉：「我知道你現在很生氣，先在這裡坐一下，等你呼吸平緩我們再說。」</li>
-                        <li><strong>事後復盤：</strong> 情緒退燒後再討論界線：「生氣可以，但丟椅子很危險。下次可以怎麼做？（捏壓力球、去冷靜角）」</li>
-                    </ol>
+                    <p>孩子大腦情緒中樞（杏仁核）啟動時，理智線是斷掉的，此時講道理只會火上加油。建議三步驟：</p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>確保安全、減少刺激：</strong> 移開尖銳危險物品，放慢語速、降低音量，用平靜的語氣說：「我知道你現在很生氣，我在這裡陪你，等你冷靜一點我們再說。」</li>
+                        <li><strong>給予冷靜空間與時間：</strong> 不逼他立刻道歉或回答問題，可以喝口水、深呼吸或待在安靜的角落 5～10 分鐘。</li>
+                        <li><strong>事後復盤與修復：</strong> 等完全平復後，再一起討論：「剛剛發生什麼事讓你這麼氣？下次有這種感覺時，我們可以換什麼不傷人的方法？」</li>
+                    </ul>
                 </div>`
             },
             {
-                id: 202, role: ['parent', 'teacher'], category: 'emotion',
-                tags: ['生活壓力', '創傷反應', '身體化症狀', '肚子痛'],
-                question: '孩子常常喊肚子痛不想上學、做惡夢或性格大變，是心理壓力太大嗎？',
-                summary: '國小孩子不擅長用語言表達壓力，常會透過「身體化症狀」或退化行為求救。',
+                id: 202, role: ['student'], category: 'emotion',
+                tags: ['生氣', '冷靜方法', '心情不好', '深呼吸'],
+                question: '好想發脾氣、覺得快要爆炸的時候，我可以怎麼讓自己冷靜下來？',
+                summary: '試試「停、吸、離」三招，給自己 3 分鐘的降溫時間，你就能當情緒的主人！',
                 answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                    <p>若先經由兒科醫師排除生理疾病後，孩子仍持續超過 <strong>2 週</strong>，請留意是否為壓力或創傷反應：</p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>上學前頻繁頭痛、肚子痛、嘔吐、失眠、食慾劇變。</li>
-                        <li>原本開朗變得退縮、易怒，或出現退化行為（突然尿床、極度黏人）。</li>
+                    <p>每個人都會有超級生氣或委屈的時候，這很正常！下次覺得胸口熱熱的、拳頭握緊時，可以試試看：</p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>停下來（暫停 10 秒）：</strong> 在心裡從 10 倒數到 1，先不急著罵人或動手。</li>
+                        <li><strong>深呼吸（聞花香、吹蠟燭）：</strong> 慢慢用鼻子吸氣 4 秒，再用嘴巴把氣吹出來 6 秒，重複 3 次。</li>
+                        <li><strong>暫時離開現場：</strong> 舉手跟老師說「我想去喝口水／洗把臉」，或回家先抱抱玩偶、畫畫塗鴉，等心情變平靜再回來處理。</li>
                     </ul>
-                    <p>建議維持規律作息與高度陪伴感，不責備「你就是裝病」，並可聯繫輔導處協助評估。</p>
                 </div>`
             },
             {
                 id: 203, role: ['parent', 'teacher'], category: 'emotion',
-                tags: ['焦慮', '完美主義', '怕寫錯', '橡皮擦'],
-                question: '孩子有完美主義傾向，一寫錯字就崩潰撕作業、不敢嘗試新事物怎麼辦？',
-                summary: '肯定「過程與努力」而非「結果與分數」，並刻意示範「大人犯錯也沒關係」。',
+                tags: ['焦慮', '緊張', '肚子痛', '生活壓力'],
+                question: '孩子一到上學時間或考試前就喊「肚子痛、頭暈」，檢查卻沒生病怎麼辦？',
+                summary: '這是常見的「身體化反應」，代表孩子的壓力與焦慮已經超過目前能負荷的程度。',
                 answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+                    <p>孩子不是在裝病，他的肚子痛和頭暈是真的不舒服，只是原因來自於<strong>情緒壓力</strong>。</p>
                     <ul class="list-disc pl-5 space-y-1.5">
-                        <li><strong>把焦慮具體化：</strong> 陪他核對「最壞會怎樣？寫錯擦掉重寫就好了，世界不會毀滅」。</li>
-                        <li><strong>多稱讚努力與策略：</strong> 少說「你好聰明」，改說「我看到你這題想了好久還不放棄，很棒喔！」</li>
-                        <li><strong>大人示範容錯：</strong> 故意在日常生活中做錯小事（如灑出水、寫錯字）並笑著說：「沒關係，擦乾淨重來就好！」</li>
+                        <li><strong>先接納感受：</strong> 不要說「你又在裝病了」。可以說：「你現在肚子痛痛的，是不是最近學校有什麼事情讓你很緊張？」</li>
+                        <li><strong>拆解壓力源：</strong> 溫和詢問是課業、考試、還是同學相處讓他感到不安，並試著把大任務拆成小步驟（例如：今天先寫好一項作業就好）。</li>
+                        <li><strong>建立放鬆小儀式：</strong> 睡前減少使用 3C，一起做簡單的伸展、聽輕音樂或聊聊今天發生的一件開心小事。</li>
                     </ul>
                 </div>`
             },
             {
                 id: 204, role: ['parent', 'teacher'], category: 'emotion',
-                tags: ['哀傷失落', '親人過世', '寵物', '離別'],
+                tags: ['失落', '悲傷', '離世', '生命教育'],
                 question: '孩子面臨親人離世或寵物過世，大人該如何陪伴與安慰？',
                 summary: '不需要隱瞞或急著叫孩子「堅強不要哭」，用誠實、溫柔的語言允許悲傷。',
                 answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
                     <ul class="list-disc pl-5 space-y-1.5">
-                        <li><strong>誠實具體說明：</strong> 避免說「爺爺只是睡著了」，這會讓孩子不敢睡覺。可說「爺爺的身體太累停止運作了，但他對你的愛會留在心裡」。</li>
-                        <li><strong>允許悲傷與懷念：</strong> 告訴他「想哭就哭，大人也會想念他」。可以一起畫卡片、看照片說故事。</li>
+                        <li><strong>使用明確且溫柔的詞彙：</strong> 避免只說「他睡著了」（可能讓孩子害怕睡覺），改用「他的身體停止運作、去當天使了，不會再痛痛囉」。</li>
+                        <li><strong>允許流淚與想念：</strong> 大人也可以適度表達難過，讓孩子知道「想念的時候哭出來是可以的」。</li>
+                        <li><strong>用紀念儀式好好說再見：</strong> 陪孩子畫一張卡片、寫一封信給對方，或一起整理開心的回憶，幫助他溫柔地安放這份愛。</li>
                     </ul>
                 </div>`
             },
 
             // ========================
-            // 3. 自傷與兒保 (5篇)
+            // 3. 自傷與兒保 (保留 3 篇)
             // ========================
             {
                 id: 301, role: ['teacher', 'parent'], category: 'safety',
@@ -473,35 +452,9 @@
                     </ul>
                 </div>`
             },
-            {
-                id: 304, role: ['teacher'], category: 'safety',
-                tags: ['兒少保護', '家暴', '瘀青', '24小時通報'],
-                question: '學生身上出現不明瘀青、說在家被打或長期沒吃早餐，這算兒少保護嗎？',
-                summary: '教育人員為法定責任通報人，只要有「合理懷疑」就必須於 24 小時內通報。',
-                answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                    <p><strong>我們不是檢察官，不需要自己搜證確認百分百屬實，只要「合理懷疑」就要通報！</strong></p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li><strong>疑似受虐：</strong> 手臂、背部、大腿內側等非跌倒常見部位有條狀、指印狀或新舊交雜瘀青。</li>
-                        <li><strong>疑似疏忽：</strong> 長期衣物髒亂、沒吃飯、發燒未就醫、將幼兒獨留在家。</li>
-                    </ul>
-                    <p>請勿先質詢家長以免打草驚蛇，請立即至輔導處／學務處，我們會協助完成「社政關懷e起來」與「校安通報」。</p>
-                </div>`
-            },
-            {
-                id: 305, role: ['teacher', 'parent'], category: 'safety',
-                tags: ['兒少保護', '通報後', '社工', '保密'],
-                question: '通報 113 或兒少保護之後，家長會不會知道是誰通報的？孩子會立刻被帶走嗎？',
-                summary: '通報人身分絕對法定保密！社工介入的首要目標是「協助家庭改善」，而非拆散親子。',
-                answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                    <ul class="list-disc pl-5 space-y-1.5">
-                        <li><strong>身分嚴格保密：</strong> 依法社政單位絕不會透露通報人姓名或班級訊息。</li>
-                        <li><strong>不一定會安置：</strong> 除非孩子有立即生命危險，否則社工多數會透過<strong>親職教育、經濟扶助、情緒支持與定期訪視</strong>，幫助家長學會更好的照顧方式。</li>
-                    </ul>
-                </div>`
-            },
 
             // ========================
-            // 4. 特教與學習 (4篇：ADHD、自閉、情障、學障獨立分開)
+            // 4. 特教與學習 (4 篇：ADHD、自閉、情障、學障獨立分開)
             // ========================
             {
                 id: 401, role: ['teacher', 'parent'], category: 'special',
@@ -559,129 +512,118 @@
             },
 
             // ========================
-            // 5. 拒學/偏差/網路 (4篇)
+            // 5. 拒學/偏差/網路 (4 篇)
             // ========================
             {
-                id: 501, role: ['teacher', 'parent'], category: 'behavior',
-                tags: ['中離(輟)拒學', '不想上學', '漸進式返校'],
-                question: '學生一直請假拒學，導師與家長可以先做什麼？',
-                summary: '先區分「拒學原因」，降低到校門檻，採用「漸進式返校」而非強硬拉扯。',
+                id: 501, role: ['parent', 'teacher'], category: 'behavior',
+                tags: ['拒學', '不想上學', '中輟', '返校'],
+                question: '學生一直請假拒學，家長與導師可以先做什麼？',
+                summary: '先區分「拒學原因」，降低到校門檻，採用「漸進式返校」而非硬碰硬拉扯。',
                 answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
                     <ul class="list-disc pl-5 space-y-1.5">
-                        <li><strong>給家長：</strong> 在家期間盡量維持「與上學一樣的作息」，白天限制 3C/手遊，避免把家裡變成逃避的舒適圈。</li>
-                        <li><strong>給導師：</strong> 每天簡單傳訊關心維持連結，避免孩子產生「不敢回學校的罪惡感」。連續無故缺席 <strong>3 日以上</strong>請通報註冊組啟動中輟追蹤，並由輔導處協商<strong>漸進式返校計畫</strong>（如：先來輔導處待兩節課）。</li>
+                        <li><strong>找出背後的卡關點：</strong> 是因為人際受挫、課業跟不上、分離焦慮，還是作息日夜顛倒？先理解原因才好對症下藥。</li>
+                        <li><strong>維持基本作息與「非強迫」連結：</strong> 即使當天沒來上學，也盡量維持起床時間、減少白天無限上網打電動的誘惑。</li>
+                        <li><strong>漸進式小目標：</strong> 與輔導處討論彈性返校方案（例如：這週先在輔導處上 1～2 節課、只來校半天、或由信任的大人陪同入校），累積成功經驗。</li>
                     </ul>
                 </div>`
             },
             {
-                id: 502, role: ['parent', 'teacher'], category: 'behavior',
-                tags: ['網路沉迷', '3C', '手機', '手遊'],
-                question: '孩子沉迷手機、遊戲或抖音，一收手機就大吵大鬧怎麼辦？',
-                summary: '「硬搶」只會引發對立。關鍵在於「事前約定」、「預告機制」與「提供替代活動」。',
-                answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                    <ol class="list-decimal pl-5 space-y-1.5">
-                        <li><strong>共同訂契約：</strong> 寫清楚「先做完什麼事才能玩」、「每天幾分鐘」、「超時怎麼處理」。</li>
-                        <li><strong>預告機制：</strong> 時間到前 5 分鐘提醒：「再過 5 分鐘要存檔囉，需要計時器嗎？」</li>
-                        <li><strong>環境管理：</strong> 睡前 1 小時所有 3C 產品統一放客廳充電，不帶進臥室。</li>
-                    </ol>
-                </div>`
-            },
-            {
-                id: 503, role: ['teacher', 'parent'], category: 'behavior',
-                tags: ['偏差行為', '偷竊', '說謊', '修復式正義'],
-                question: '孩子出現偷竊或習慣性說謊，怎麼處理才有效？',
-                summary: '區分「行為」與「孩子這個人」，給予自然合理的後果，並探究行為背後的心理需求。',
+                id: 502, role: ['parent'], category: 'behavior',
+                tags: ['網路沉迷', '手機', '遊戲', '親子衝突'],
+                question: '孩子沉迷手機與遊戲，一收手機就大哭大鬧甚至摔東西，怎麼辦？',
+                summary: '避免「突然拔插頭」的斷崖式沒收！事前一起訂定規則，並增加現實世界的替代樂趣。',
                 answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
                     <ul class="list-disc pl-5 space-y-1.5">
-                        <li><strong>就事論事、不貼標籤：</strong> 不要說「你就是小偷」，改說「未經同意拿別人物品是不對的行為」。</li>
-                        <li><strong>修復式正義：</strong> 拿了東西要親自歸還並道歉；弄壞東西要用自己的零用錢或做家事賠償，培養責任感。</li>
+                        <li><strong>提前預告、緩衝結束：</strong> 不要直接搶走手機。可以設定鬧鐘並提醒：「還有 10 分鐘要休息喔，這場打完我們就存檔。」</li>
+                        <li><strong>共同訂立「使用合約」：</strong> 在雙方心情平靜時，一起約定平日／假日的使用時間、放置地點（如睡前放客廳充電），並簽名遵守。</li>
+                        <li><strong>填補現實生活成就感：</strong> 孩子沉迷網路常是因為現實中太無聊或受挫，多安排運動、桌遊、戶外活動或親子共處時光。</li>
                     </ul>
                 </div>`
             },
             {
-                id: 504, role: ['teacher', 'parent'], category: 'behavior',
-                tags: ['藥物濫用', '電子煙', '違禁品'],
-                question: '發現國小學生持有不明電子煙或可疑糖果、藥物怎麼辦？',
-                summary: '保持冷靜保存證物，避免公開審問，立即通報學務處生教組進行防制處理。',
+                id: 503, role: ['parent', 'teacher'], category: 'behavior',
+                tags: ['偏差行為', '說謊', '拿東西', '誠實'],
+                question: '發現孩子說謊或偷偷拿別人的東西，該怎麼處理才不會越罵越不敢說？',
+                summary: '拆解「怕被罵」的說謊動機，重點放在「彌補與修復」，而非嚴厲貼上「壞小孩」標籤。',
                 answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                    <p>目前新型電子煙與喪屍煙彈常偽裝成卡通造型或糖果，國小高年級亦須提高警覺。</p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>請第一時間通知<strong>學務處生教組</strong>協助安全保管與查證來源，切勿自行丟棄或私下放行。</li>
-                        <li>同步告知輔導處了解孩子取得管道背後的同儕或家庭風險。</li>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>不貼標籤、私下溝通：</strong> 避免說「你就是愛說謊的小偷」。私下平靜地陳述事實：「我知道這枝筆是同學的，我們來聊聊你為什麼想拿它。」</li>
+                        <li><strong>教導「怎麼負責與歸還」：</strong> 陪孩子練習把東西還回去、向對方說對不起，並讓孩子知道「犯錯沒關係，願意誠實面對和修正就是負責任」。</li>
+                    </ul>
+                </div>`
+            },
+            {
+                id: 504, role: ['student'], category: 'behavior',
+                tags: ['上學', '煩惱', '求助', '不想上學'],
+                question: '我覺得去學校壓力很大、很不想上學，可以怎麼辦？',
+                summary: '你不需要一個人硬撐！試著把讓你害怕或討厭的事情，說給一個你信任的大人聽。',
+                answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+                    <p>有時候不想上學，是因為心裡裝了太多煩惱。你可以試試看：</p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>找一個人說出「最討厭的那件事」：</strong> 可以是爸媽、導師，或是來輔導處找老師聊聊天，不用一次把所有問題都講完。</li>
+                        <li><strong>先完成一個「小小的目標」：</strong> 如果整天上學讓你覺得好累，可以跟大人討論「先去學校待一節課」或「先去找好朋友吃午餐」，一步一步慢慢來。</li>
                     </ul>
                 </div>`
             },
 
             // ========================
-            // 6. 人際/霸凌/性平 (4篇)
+            // 6. 人際/霸凌/性平 (4 篇)
             // ========================
             {
-                id: 601, role: ['teacher', 'parent'], category: 'relation',
-                tags: ['人際困擾', '霸凌', '排擠', '衝突'],
-                question: '學生吵架／被排擠，這算「校園霸凌」嗎？該怎麼處理？',
-                summary: '「衝突」與「霸凌」不同，霸凌具備長期性、不對等與持續侵害。遇疑似案件請依規通報。',
+                id: 601, role: ['parent', 'teacher'], category: 'relation',
+                tags: ['霸凌', '人際衝突', '排擠', '通報'],
+                question: '孩子在學校被同學推打或排擠，怎麼分辨是「一般衝突」還是「校園霸凌」？',
+                summary: '關鍵在於是否符合「持續性、故意性、力量不對等、造成損害」四項特徵。',
                 answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
                     <ul class="list-disc pl-5 space-y-1.5">
-                        <li><strong>一般衝突：</strong> 偶發事件、雙方勢均力敵，協助澄清與道歉後能修復關係。</li>
-                        <li><strong>疑似霸凌：</strong> 具「持續性」、「權力不對等」、「侵害行為」（肢體、言語、關係排擠、網路公審）。請先隔離保護雙方，並通知<strong>學務處生教組</strong>依防制準則啟動調和或調查。</li>
+                        <li><strong>一般同儕衝突：</strong> 偶發性的吵架、誤會或爭執，雙方力量相當，經引導後通常能和好。</li>
+                        <li><strong>疑似校園霸凌：</strong> 具<strong>持續性、刻意欺負</strong>、雙方力量不對等，造成孩子身心嚴重受創或不敢上學。</li>
+                        <li><strong>建議做法：</strong> 先安撫孩子並保留具體人、事、時、地、物紀錄（如傷口照片、訊息截圖），主動聯繫導師或學務處／輔導處，必要時依法啟動調查與保護機制。</li>
                     </ul>
                 </div>`
             },
             {
-                id: 602, role: ['teacher', 'parent'], category: 'relation',
-                tags: ['性別議題', '性平', '身體界線', '24小時通報'],
-                question: '小朋友互相掀裙子、摸屁股或開黃腔，算是「性平事件」要通報嗎？',
-                summary: '即使雙方都是國小生，只要涉及身體界線與性侵害／性騷擾，學校皆有 24 小時法定通報義務。',
+                id: 602, role: ['student'], category: 'relation',
+                tags: ['交朋友', '被排擠', '人際困擾', '求助'],
+                question: '好朋友不理我、或者在班上被同學排擠，心裡好難過怎麼辦？',
+                summary: '被拒絕的感覺真的很不好受，但這不代表你不好！記得「你值得被溫柔對待」。',
                 answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                    <p>在《性別平等教育法》下，絕不可因「小孩子只是在玩」而私下和解搓湯圓：</p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>只要發生疑似校園性別事件，知悉人員<strong>必須在 24 小時內</strong>告知學務處通報。</li>
-                        <li>啟動性平會處理才能確保雙方權益，並讓行為人接受正確的身體界線與性平課程。</li>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>先保護自己的心情：</strong> 不用勉強去討好欺負你的人，把時間留給願意對你友善、讓你覺得安心的同學。</li>
+                        <li><strong>告訴大人幫你：</strong> 如果同學故意說壞話、藏你的東西或一直欺負你，<strong>請一定要告訴導師、爸媽或輔導處老師</strong>，讓大人跟你一起解決！</li>
+                        <li><strong>拓展小圈圈：</strong> 試著參加自己喜歡的社團或下課去圖書館、操場，會更容易遇到興趣相同的新朋友喔。</li>
                     </ul>
                 </div>`
             },
             {
                 id: 603, role: ['parent', 'teacher'], category: 'relation',
-                tags: ['網路霸凌', 'LINE群組', '公審', '截圖'],
-                question: '高年級學生在班級 LINE 群組裡罵人、截圖公審或踢人怎麼辦？',
-                summary: '提醒「先截圖留證、不回嗆」，家長與導師共同介入處理數位公民素養。',
+                tags: ['性平', '身體界線', '觸碰', '保護自己'],
+                question: '國小階段要怎麼教孩子「身體界線」與「性別平等」觀念？',
+                summary: '從小建立「泳衣遮住的地方就是隱私處」，以及「尊重別人的不、也勇敢說出自己的不」。',
                 answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
                     <ul class="list-disc pl-5 space-y-1.5">
-                        <li><strong>保留證據：</strong> 請受害學生與家長完整截圖（含時間與發言帳號），不要急著刪群組。</li>
-                        <li><strong>降溫與處理：</strong> 建議學生暫時關閉通知或退出群組避免二次傷害，並由學校評估是否涉及霸凌或性平議題。</li>
+                        <li><strong>身體自主權：</strong> 教孩子認識自己的隱私部位，沒有經過同意，<strong>任何人（包含親戚、好朋友或大人）</strong>都不能隨意觸碰或拍照。</li>
+                        <li><strong>分辨「好秘密」與「壞秘密」：</strong> 讓人開心的驚喜是好秘密；讓人覺得害怕、不舒服、噁心，甚至威脅「不能告訴別人」的一定是壞秘密，要馬上告訴信任的大人。</li>
                     </ul>
                 </div>`
             },
             {
                 id: 604, role: ['parent', 'teacher'], category: 'relation',
-                tags: ['人際困擾', '沒朋友', '孤單', '社交技巧'],
-                question: '孩子說「下課都沒人要跟我玩」，大人該如何幫他交朋友？',
-                summary: '不急著強迫同學「跟他玩」，而是透過角色扮演練習「加入遊戲」與「輪流分享」的技巧。',
+                tags: ['網路安全', '性平', '不雅照', '交友'],
+                question: '發現孩子在網路上認識陌生網友，甚至被要求拍隱私照片，該怎麼處理？',
+                summary: '保持冷靜、不責罵孩子，立刻「截圖留證、封鎖對方、通報處理」，避免二次傷害。',
                 answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
                     <ul class="list-disc pl-5 space-y-1.5">
-                        <li><strong>釐清觀察：</strong> 了解是因為太害羞不敢開口、還是常常太強勢搶先而讓同學卻步？</li>
-                        <li><strong>練習具體句型：</strong> 在家練習說：「這個看起來好好玩，我可以跟你們一起嗎？」、「現在換你玩了」。</li>
-                        <li><strong>安排合作契機：</strong> 導師可透過分組座位或社團，讓孩子先跟 1 位個性溫和的同學建立一對一友誼。</li>
+                        <li><strong>絕對先肯定孩子願意說出來：</strong> 若大人第一時間暴怒責罵，孩子未來遇到危險只會不敢求助。請抱抱他說：「你告訴我非常勇敢，我們一起解決。」</li>
+                        <li><strong>保留證據不刪除：</strong> 立刻將對話紀錄、對方帳號截圖保存，切勿直接刪除訊息。</li>
+                        <li><strong>尋求專業協助：</strong> 立即聯繫學校輔導處／學務處，或撥打 <strong>113 保護專線</strong> 及向 <strong>iWIN 網路內容防護機構</strong> 申訴下架。</li>
                     </ul>
                 </div>`
             },
 
             // ========================
-            // 7. 家庭與親師 (4篇)
+            // 7. 家庭與親師 (保留 3 篇)
             // ========================
-            {
-                id: 701, role: ['teacher'], category: 'family',
-                tags: ['親師衝突', '師生關係', '投訴', '家長生氣'],
-                question: '家長情緒激動、質疑老師管教不當甚至威脅投訴，導師該怎麼辦？',
-                summary: '保持「不獨自面對」原則！避免在 LINE 上爭辯，改約當面並請行政團隊陪同。',
-                answer: `<div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                    <ol class="list-decimal pl-5 space-y-1.5">
-                        <li><strong>不在 LINE 上長篇論戰：</strong> 文字沒有溫度極易誤會，改約電話或到校面談。</li>
-                        <li><strong>找「第三者」陪同：</strong> 千萬別單獨在空教室談！請提前知會<strong>輔導主任、學務主任或輔導老師</strong>共同出席與記錄。</li>
-                        <li><strong>先承接焦慮再談事實：</strong> 傾聽家長擔心孩子受傷的心情，再客觀陳述事實與改善做法。</li>
-                    </ol>
-                </div>`
-            },
             {
                 id: 702, role: ['parent', 'teacher'], category: 'family',
                 tags: ['家庭困擾', '脆弱家庭', '經濟困難', '急難救助'],
@@ -720,76 +662,84 @@
             }
         ];
 
-        let currentRole = 'all';
+        // 狀態管理
         let currentCat = 'all';
         let searchQuery = '';
+        const ADMIN_PASSWORD = '44610';
 
-        const catLabels = {
-            emotion: { text: '情緒與壓力', cls: 'bg-teal-50 text-teal-700' },
-            safety: { text: '自傷與兒保', cls: 'bg-rose-50 text-rose-700' },
-            special: { text: '特教與學習', cls: 'bg-indigo-50 text-indigo-700' },
-            behavior: { text: '拒學/偏差/網路', cls: 'bg-amber-50 text-amber-700' },
-            relation: { text: '人際/霸凌/性平', cls: 'bg-sky-50 text-sky-700' },
-            family: { text: '家庭與親師', cls: 'bg-emerald-50 text-emerald-700' },
-            referral: { text: '轉介流程', cls: 'bg-violet-50 text-violet-700' }
+        const catStyles = {
+            emotion: { name: '情緒與壓力', bg: 'bg-teal-50 text-teal-700 border-teal-200' },
+            safety: { name: '自傷與兒保', bg: 'bg-rose-50 text-rose-700 border-rose-200' },
+            special: { name: '特教與學習', bg: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+            behavior: { name: '拒學/偏差/網路', bg: 'bg-amber-50 text-amber-800 border-amber-200' },
+            relation: { name: '人際/霸凌/性平', bg: 'bg-sky-50 text-sky-700 border-sky-200' },
+            family: { name: '家庭與親師', bg: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+            referral: { name: '轉介流程', bg: 'bg-violet-50 text-violet-700 border-violet-200' }
         };
 
+        // 渲染 Q&A 列表
         function renderFAQs() {
-            const listEl = document.getElementById('faqList');
-            const emptyEl = document.getElementById('emptyState');
-            const countEl = document.getElementById('resultCount');
-            const countTopEl = document.getElementById('resultCountTop');
-            const q = searchQuery.trim().toLowerCase();
+            const container = document.getElementById('faqList');
+            const emptyState = document.getElementById('emptyState');
+            const countLabel = document.getElementById('resultCount');
 
             const filtered = faqData.filter(item => {
-                const matchRole = currentRole === 'all' || item.role.includes(currentRole);
                 const matchCat = currentCat === 'all' || item.category === currentCat;
-                const matchSearch = !q ||
-                    item.question.toLowerCase().includes(q) ||
+                const q = searchQuery.trim().toLowerCase();
+                const matchSearch = !q || 
+                    item.question.toLowerCase().includes(q) || 
                     item.summary.toLowerCase().includes(q) ||
                     item.answer.toLowerCase().includes(q) ||
                     (item.tags || []).some(t => t.toLowerCase().includes(q));
-                return matchRole && matchCat && matchSearch;
+                return matchCat && matchSearch;
             });
 
-            const countText = `共找到 ${filtered.length} 則問答`;
-            if (countEl) countEl.textContent = countText;
-            if (countTopEl) countTopEl.textContent = countText;
+            countLabel.textContent = `共顯示 ${filtered.length} 則問答`;
 
             if (filtered.length === 0) {
-                listEl.innerHTML = '';
-                emptyEl.classList.remove('hidden');
-                lucide.createIcons();
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
                 return;
             }
 
-            emptyEl.classList.add('hidden');
-            listEl.innerHTML = filtered.map(item => {
-                const cat = catLabels[item.category] || { text: '其他', cls: 'bg-slate-100 text-slate-700' };
-                const roleBadges = item.role.map(r => r === 'teacher'
-                    ? '<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">導師</span>'
-                    : '<span class="text-[11px] bg-amber-50 text-amber-700 px-2 py-0.5 rounded-md">家長</span>'
-                ).join('');
-                const tagsHtml = (item.tags || []).map(t => `<span class="text-[11px] text-slate-400">#${t}</span>`).join(' ');
+            emptyState.classList.add('hidden');
+            container.innerHTML = filtered.map(item => {
+                const catStyle = catStyles[item.category] || { name: '其他', bg: 'bg-slate-100 text-slate-600 border-slate-200' };
+                const roleBadges = (item.role || []).map(r => {
+                    if (r === 'teacher') return '<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium">導師</span>';
+                    if (r === 'student') return '<span class="text-[11px] px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 font-medium">孩子</span>';
+                    return '<span class="text-[11px] px-2 py-0.5 rounded-md bg-orange-50 text-orange-700 font-medium">家長</span>';
+                }).join('');
 
                 return `
-                    <article class="accordion-item bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden transition hover:border-teal-300">
-                        <button type="button" onclick="this.closest('.accordion-item').classList.toggle('open')" class="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-3 cursor-pointer">
-                            <div class="space-y-1.5 min-w-0">
+                    <article class="accordion-item bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:border-teal-300/80 transition overflow-hidden" data-id="${item.id}">
+                        <button type="button" onclick="toggleItem(this)" class="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 cursor-pointer focus:outline-none">
+                            <div class="space-y-2 flex-1">
                                 <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${cat.cls}">${cat.text}</span>
+                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full border font-bold ${catStyle.bg}">${catStyle.name}</span>
                                     ${roleBadges}
                                 </div>
-                                <h3 class="text-sm sm:text-base font-bold text-slate-800 leading-snug">${item.question}</h3>
-                                <p class="text-xs text-slate-500">${item.summary}</p>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-800 leading-snug">
+                                    ${item.question}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                                    ${item.summary}
+                                </p>
                             </div>
-                            <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-slate-400 shrink-0 mt-1"></i>
+                            <div class="p-1.5 rounded-full bg-slate-100 text-slate-500 shrink-0 mt-1 accordion-icon">
+                                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                            </div>
                         </button>
                         <div class="accordion-content">
                             <div class="accordion-inner">
-                                <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 border-t border-slate-100 bg-slate-50/50 space-y-3">
-                                    ${item.answer}
-                                    ${tagsHtml ? `<div class="flex flex-wrap gap-2 pt-1">${tagsHtml}</div>` : ''}
+                                <div class="px-4 sm:px-5 pb-5 pt-1 border-t border-slate-100 bg-slate-50/40">
+                                    <div class="mt-3">
+                                        ${item.answer}
+                                    </div>
+                                    <div class="mt-4 pt-3 border-t border-slate-200/60 flex flex-wrap items-center gap-1.5">
+                                        <span class="text-[11px] text-slate-400 mr-1">相關分類：</span>
+                                        ${(item.tags || []).map(tag => `<span class="text-[11px] text-slate-500 bg-white border border-slate-200 px-2 py-0.5 rounded-md">#${tag}</span>`).join('')}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -800,39 +750,43 @@
             lucide.createIcons();
         }
 
-        function toggleAll(open) {
-            document.querySelectorAll('.accordion-item').forEach(el => {
-                el.classList.toggle('open', open);
+        function toggleItem(btn) {
+            btn.closest('.accordion-item').classList.toggle('open');
+        }
+
+        function toggleAll(openState) {
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                item.classList.toggle('open', openState);
             });
         }
 
-        const ADMIN_PASSWORD = '4461';
-        let pendingAdminAction = '';
-
-        function openAdminGate(action) {
-            pendingAdminAction = action;
+        // ========================
+        // 密碼鎖與手動新增卡片功能
+        // ========================
+        function openPwdModal() {
             document.getElementById('adminPwdInput').value = '';
+            document.getElementById('pwdError').classList.add('hidden');
             const modal = document.getElementById('pwdModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             setTimeout(() => document.getElementById('adminPwdInput').focus(), 100);
         }
+
         function closePwdModal() {
             const modal = document.getElementById('pwdModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
+
         function verifyAdminPwd() {
-            const val = document.getElementById('adminPwdInput').value;
-            if (val === ADMIN_PASSWORD) {
+            const input = document.getElementById('adminPwdInput').value;
+            if (input === ADMIN_PASSWORD) {
                 closePwdModal();
-                if (pendingAdminAction === 'add') {
-                    openEditorModal();
-                } else if (pendingAdminAction === 'export') {
-                    exportDataJSON();
-                }
+                openEditorModal();
             } else {
-                showToast('密碼錯誤，請重新輸入！');
+                document.getElementById('pwdError').classList.remove('hidden');
+                document.getElementById('adminPwdInput').value = '';
+                document.getElementById('adminPwdInput').focus();
             }
         }
 
@@ -849,26 +803,28 @@
         }
 
         function saveNewCard() {
-            const q = document.getElementById('newTitle').value.trim();
+            const q = document.getElementById('newQuestion').value.trim();
             const cat = document.getElementById('newCategory').value;
             const summary = document.getElementById('newSummary').value.trim();
             const rawAnswer = document.getElementById('newAnswer').value.trim();
             const rawTags = document.getElementById('newTags').value.trim();
-            const isTeacher = document.getElementById('roleTeacher').checked;
             const isParent = document.getElementById('roleParent').checked;
+            const isTeacher = document.getElementById('roleTeacher').checked;
+            const isStudent = document.getElementById('roleStudent').checked;
 
             if (!q || !summary || !rawAnswer) {
                 showToast('請填寫問題標題、重點摘要與詳細解答！');
                 return;
             }
-            if (!isTeacher && !isParent) {
-                showToast('請至少勾選一個適用對象（導師或家長）！');
+            if (!isParent && !isTeacher && !isStudent) {
+                showToast('請至少勾選一個適用對象（家長、導師或孩子）！');
                 return;
             }
 
             const roles = [];
-            if (isTeacher) roles.push('teacher');
             if (isParent) roles.push('parent');
+            if (isTeacher) roles.push('teacher');
+            if (isStudent) roles.push('student');
 
             const formattedAnswer = `<div class="space-y-2 text-sm text-slate-600 leading-relaxed whitespace-pre-line">${rawAnswer}</div>`;
             const tags = rawTags ? rawTags.split(/[,，]/).map(t => t.trim()).filter(Boolean) : ['輔導處新增'];
@@ -883,18 +839,27 @@
                 answer: formattedAnswer
             });
 
-            document.getElementById('newTitle').value = '';
+            document.getElementById('newQuestion').value = '';
             document.getElementById('newSummary').value = '';
             document.getElementById('newAnswer').value = '';
             document.getElementById('newTags').value = '';
             closeEditorModal();
 
             currentCat = 'all';
-            currentRole = 'all';
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.classList.remove('bg-teal-600', 'text-white', '!text-white', 'font-bold', 'shadow-sm');
+                b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600', 'font-medium');
+            });
+            const allBtn = document.querySelector('.cat-btn[data-cat="all"]');
+            if (allBtn) {
+                allBtn.classList.add('bg-teal-600', 'text-white', '!text-white', 'font-bold', 'shadow-sm');
+                allBtn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600', 'font-medium');
+            }
             renderFAQs();
             showToast('成功新增 Q&A 卡片至頁面最上方！');
         }
 
+        // 匯出目前所有卡片 JSON 檔案（方便未來貼回 GitHub 或匯入 Firebase）
         function exportDataJSON() {
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(faqData, null, 2));
             const a = document.createElement('a');
@@ -906,6 +871,7 @@
             showToast('已匯出 JSON 檔案，方便日後部署或備份！');
         }
 
+        // 顯示 Toast 提示
         let toastTimer;
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -919,32 +885,21 @@
             }, 3000);
         }
 
-        document.querySelectorAll('.role-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.role-btn').forEach(b => {
-                    b.classList.remove('bg-white', 'text-slate-800', 'shadow-sm', 'font-bold');
-                    b.classList.add('text-slate-600', 'font-medium');
-                });
-                btn.classList.add('bg-white', 'text-slate-800', 'shadow-sm', 'font-bold');
-                btn.classList.remove('text-slate-600', 'font-medium');
-                currentRole = btn.dataset.role;
-                renderFAQs();
-            });
-        });
-
+        // 事件監聽：分類切換
         document.querySelectorAll('.cat-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.cat-btn').forEach(b => {
-                    b.classList.remove('bg-teal-600', 'text-white');
-                    b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+                    b.classList.remove('bg-teal-600', 'text-white', '!text-white', 'font-bold', 'shadow-sm');
+                    b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600', 'font-medium');
                 });
-                btn.classList.add('bg-teal-600', 'text-white');
-                btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+                btn.classList.add('bg-teal-600', 'text-white', '!text-white', 'font-bold', 'shadow-sm');
+                btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600', 'font-medium');
                 currentCat = btn.dataset.cat;
                 renderFAQs();
             });
         });
 
+        // 事件監聽：搜尋輸入
         const searchInput = document.getElementById('searchInput');
         const clearSearch = document.getElementById('clearSearch');
         searchInput.addEventListener('input', (e) => {
